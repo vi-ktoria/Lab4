@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Список для чтения</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>Список для чтения</h1>
+      <p class="subtitle">Сохраняйте книги и отмечайте прочитанное.</p>
+    </header>
+    <section class="panel">
+      <h2>Добавить запись</h2>
+      <form id="book-form">
+        <label for="book-title">Название</label>
+        <div class="form-row">
+          <input id="book-title" type="text" placeholder="Введите название книги" autocomplete="off">
+          <button class="button primary" type="submit">Добавить</button>
+        </div>
+      </form>
+    </section>
+    <section class="panel">
+      <div class="list-heading">
+        <div><h2>Мои записи</h2><p class="muted">Ваш список сохраняется в браузере</p></div>
+        <div class="filters" aria-label="Фильтр записей">
+          <button class="filter active" data-filter="all" type="button">Все</button>
+          <button class="filter" data-filter="unread" type="button">К прочтению</button>
+          <button class="filter" data-filter="read" type="button">Прочитано</button>
+        </div>
+      </div>
+      <div id="book-list" aria-live="polite"></div>
+    </section>
+    <div id="message" role="status" aria-live="polite"></div>
+  </main>
+</body>
+</html>
